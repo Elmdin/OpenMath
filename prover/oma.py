@@ -119,7 +119,7 @@ def attempt(pid: str, iterations: int, worker_minutes: int, say=print) -> dict:
     scratch.mkdir(parents=True, exist_ok=True)
     if not proof.exists():
         proof.write_text(info["skeleton"])
-    upstream = info.get("file") or "(a reduction step: see the module named on the import line, under reductions/ in the repository)"
+    upstream = info.get("file") or f"(see {OMA}/statements/{pid}.lean, or for a reduction step the file under {OMA}/reductions/ named on the import line)"
     started = time.time()
     cost = 0.0
     verdict: dict = {"verdict": "not-run"}
