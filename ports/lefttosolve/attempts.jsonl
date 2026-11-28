@@ -2,3 +2,36 @@
 {"time": "2026-11-28T17:11:44", "id": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 2, "minutes": 3.7, "cost_usd": 0.52}
 {"time": "2026-11-28T17:21:09", "id": "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 8.7, "cost_usd": 0.28}
 {"time": "2026-11-28T17:27:48", "id": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 6.6, "cost_usd": 0.31}
+{"time": "2026-11-28T17:33:23", "id": "oeis-a109095", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.5, "cost_usd": 0.18}
+{"time": "2026-11-28T17:40:00", "id": "oeis-a281912", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 6.5, "cost_usd": 0.62}
+{"time": "2026-11-28T17:42:04", "id": "oeis-a281946", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 9.2, "cost_usd": 1.08}
+{"time": "2026-11-28T17:52:26", "id": "oeis-a295464", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 10.2, "cost_usd": 1.3}
+{"time": "2026-11-28T17:53:17", "id": "oeis-a001013", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.7, "cost_usd": 0.22}
+{"time": "2026-11-28T17:54:11", "id": "oeis-a077373", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.7, "cost_usd": 0.21}
+{"time": "2026-11-28T17:59:34", "id": "oeis-a295481", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 19.4, "cost_usd": 1.56}
+{"time": "2026-11-28T18:05:31", "id": "oeis-a295471", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 11.2, "cost_usd": 1.51}
+{"time": "2026-11-28T18:08:19", "id": "oeis-a061164", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 8.5, "cost_usd": 1.37}
+{"time": "2026-11-28T18:09:14", "id": "oeis-a384955", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.7, "cost_usd": 0.21}
+{"time": "2026-11-28T18:13:04", "id": "oeis-a347293", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 7.4, "cost_usd": 1.15}
+{"time": "2026-11-28T18:14:09", "id": "oeis-a364508", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.9, "cost_usd": 0.26}
+{"time": "2026-11-28T18:15:00", "id": "oeis-a364516", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.7, "cost_usd": 0.21}
+{"time": "2026-11-28T18:15:56", "id": "oeis-a077371", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.8, "cost_usd": 0.24}
+{"time": "2026-11-28T18:16:55", "id": "oeis-a273003", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.8, "cost_usd": 0.22}
+{"time": "2026-11-28T18:17:43", "id": "oeis-a068869", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.6, "cost_usd": 0.93}
+{"time": "2026-11-28T18:20:57", "id": "oeis-a098664", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 3.0, "cost_usd": 0.52}
+{"time": "2026-11-28T18:23:45", "id": "oeis-a295431", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 14.3, "cost_usd": 2.19}
+{"time": "2026-11-28T18:25:42", "id": "oeis-a364507", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 4.6, "cost_usd": 0.95}
+{"time": "2026-11-28T18:26:21", "id": "oeis-a332242", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.5, "cost_usd": 0.35}
+{"time": "2026-11-28T18:33:04", "id": "oeis-a356145", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 6.6, "cost_usd": 2.0}
+{"time": "2026-11-28T18:38:51", "id": "oeis-a327433", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 5.6, "cost_usd": 1.62}
+{"time": "2026-11-28T18:39:33", "id": "oeis-a303601", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.5, "cost_usd": 0.43}
+{"time": "2026-11-28T18:39:52", "id": "oeis-a087659", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 15.9, "cost_usd": 3.53}
+{"time": "2026-11-28T18:40:14", "id": "oeis-a273045", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.5, "cost_usd": 0.36}
+{"time": "2026-11-28T18:40:28", "id": "oeis-a151819", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.4, "cost_usd": 0.34}
+{"time": "2026-11-28T18:40:56", "id": "oeis-a027869", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.5, "cost_usd": 0.37}
+{"time": "2026-11-28T18:48:15", "id": "oeis-a383425", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 7.6, "cost_usd": 1.98}
+{"time": "2026-11-28T18:51:49", "id": "oeis-a383424", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 10.7, "cost_usd": 3.45}
+{"time": "2026-11-28T18:52:39", "id": "oeis-a075082", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 0.7, "cost_usd": 0.4}
+{"time": "2026-11-28T18:55:05", "id": "oeis-a195378", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 2.2, "cost_usd": 0.5}
+{"time": "2026-11-28T18:57:56", "id": "oeis-a196750", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 2.6, "cost_usd": 0.48}
+{"time": "2026-11-28T19:02:34", "id": "oeis-a383423", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 1, "minutes": 14.1, "cost_usd": 3.61}
