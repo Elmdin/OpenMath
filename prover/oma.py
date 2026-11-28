@@ -45,19 +45,21 @@ real proof passes.
 - Compile a file: `cd {fc} && lake env lean <absolute path to file>` (about 1 to 3 minutes
   because the import is large; run at most one at a time). Scratch files go in `{scratch}`.
 - Search Mathlib: `grep -rn <pattern> {fc}/.lake/packages/mathlib/Mathlib --include=*.lean | head`.
-- Full verdict: `cd {oma} && OMA_FC={fc} tools/check.sh proofs/{name} /tmp/verdict-{slug}.json; cat /tmp/verdict-{slug}.json`
+- Full verdict (run it once before anything else: it also builds whatever the import line needs):
+  `cd {oma} && OMA_FC={fc} tools/check.sh proofs/{name} /tmp/verdict-{slug}.json; cat /tmp/verdict-{slug}.json`
 
 ## Rules the checker enforces
 
-- Exactly one `theorem OMA.solution : type_of% @{decl} := by ...` (or, to refute,
-  `theorem OMA.disproof : ¬ (type_of% @{decl}) := by ...`), and no other mention of those names.
+- Exactly one `theorem OMA.solution : ...` with the target exactly as the skeleton wrote it
+  (to refute a problem instead: `theorem OMA.disproof : ¬ (...)`), and no other mention of
+  those names.
 - Allowed commands only: theorem, lemma, def, abbrev, structure, inductive, instance, open,
   namespace, section, end, variable, universe, `set_option maxHeartbeats/maxRecDepth <n> in`.
 - Forbidden anywhere, comments excluded: sorry, admit, axiom, native_decide, unsafe, partial,
   macro, syntax, elab, notation, attribute, run_cmd, any `#` command, and the double-quote
   character.
-- Never use the upstream declaration `{decl}` itself or any other upstream theorem proved by
-  `sorry`: the axiom audit rejects `sorryAx`.
+- Never use the upstream declaration being proved (`{decl}`) or any other upstream theorem
+  proved by `sorry`: the axiom audit rejects `sorryAx`.
 - Lean here is 4.33.1 with the Mathlib that formal-conjectures pins. Lemma names may differ
   from newer Mathlib; search before assuming.
 
@@ -117,16 +119,19 @@ def attempt(pid: str, iterations: int, worker_minutes: int, say=print) -> dict:
     scratch.mkdir(parents=True, exist_ok=True)
     if not proof.exists():
         proof.write_text(info["skeleton"])
-    upstream = info.get("file") or ""
+    upstream = info.get("file") or "(a reduction step: see the module named on the import line, under reductions/ in the repository)"
     started = time.time()
     cost = 0.0
     verdict: dict = {"verdict": "not-run"}
+    hints = json.loads((OUT / "hints.json").read_text()) if (OUT / "hints.json").exists() else {}
     state = "First iteration: the file is the untouched skeleton."
+    if pid in hints:
+        state += "\n\nLead from an earlier survey of this repository (unverified, check it yourself):\n" + hints[pid]
     used = 0
     for i in range(1, iterations + 1):
         used = i
         prompt = PROTOCOL.format(proof=proof, upstream=upstream, fc=FC, oma=OMA, scratch=scratch, notes=notes,
-                                 name=proof.name, slug=slug, decl=info["decl"], state=state)
+                                 name=proof.name, slug=slug, decl=info.get("decl") or pid, state=state)
         run = claude_backend(prompt, worker_minutes * 60)
         cost += run.cost_usd or 0.0
         text = proof.read_text() if proof.exists() else ""
