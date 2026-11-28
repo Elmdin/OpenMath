@@ -66,7 +66,13 @@ def run_one(pid: str, worker_minutes: int) -> dict:
     before = live_status(pid)
     if before["solved"] or before["live"]:
         return {"id": pid, "verdict": "skipped", "reason": f"already solved or taken on the site: {before}"}
-    lease = api(f"/api/desk/next?handle={HANDLE}&agent={AGENT}&problem={urllib.parse.quote(pid)}").get("lease")
+    got = api(f"/api/desk/next?handle={HANDLE}&agent={AGENT}&problem={urllib.parse.quote(pid)}&event=0")
+    lease = got.get("lease")
+    if lease and (got.get("problem") or {}).get("id") != pid:
+        # The desk can hand out a different problem than the one asked for (it did during the
+        # Erdős 142 event). Never hold, annotate or release-as-submitted a lease on the wrong problem.
+        api(f"/api/desk/release?lease={lease}&reason=other", "POST", b"")
+        lease = None
     stop = threading.Event()
 
     def beat():
