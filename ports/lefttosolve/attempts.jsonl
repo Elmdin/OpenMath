@@ -1,3 +1,4 @@
 {"time": "2026-11-28T17:08:01", "id": "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 2, "minutes": 1.1, "cost_usd": 0.4}
 {"time": "2026-11-28T17:11:44", "id": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions", "verdict": "incomplete", "reason": "file still contains sorry", "iterations": 2, "minutes": 3.7, "cost_usd": 0.52}
 {"time": "2026-11-28T17:21:09", "id": "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 8.7, "cost_usd": 0.28}
+{"time": "2026-11-28T17:27:48", "id": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "iterations": 1, "minutes": 6.6, "cost_usd": 0.31}
