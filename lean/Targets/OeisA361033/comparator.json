@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Targets.OeisA361033.Challenge",
+  "solution_module": "Targets.OeisA361033.Solution",
+  "theorem_names": [
+    "OeisA361033.odd_iff",
+    "OeisA361034.odd_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

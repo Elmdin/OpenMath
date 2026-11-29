@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Targets.OeisA384531.Challenge",
+  "solution_module": "Targets.OeisA384531.Solution",
+  "theorem_names": [
+    "OeisA384531.sum_gcd_mul_gcd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
