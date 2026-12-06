@@ -6,7 +6,8 @@ import pytest
 from agent import publish as module
 from agent.publish import latest, publish
 
-ENV = {"SUPABASE_URL": "https://example.supabase.co/", "SUPABASE_ANON_KEY": "anon-secret"}
+ENV = {"SUPABASE_URL": "https://example.supabase.co/", "SUPABASE_ANON_KEY": "anon-secret",
+       "SUPABASE_SECRET_KEY": "server-secret"}
 
 
 class FakeTransport:
@@ -28,9 +29,23 @@ def test_publish_posts_row_and_returns_it():
     method, url, headers, body = transport.calls[0]
     assert method == "POST"
     assert url == "https://example.supabase.co/rest/v1/papers"
-    assert headers == {"apikey": "anon-secret", "Authorization": "Bearer anon-secret",
+    assert headers == {"apikey": "server-secret", "Authorization": "Bearer server-secret",
                        "Content-Type": "application/json", "Prefer": "return=representation"}
     assert body == {"title": "Family 025", "spec": spec}
+
+
+def test_publish_never_writes_with_the_public_key():
+    transport = FakeTransport([{"id": 1}])
+    env = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_ANON_KEY": "anon-secret"}
+    with pytest.raises(RuntimeError, match="SUPABASE_SECRET_KEY"):
+        publish("t", {}, env=env, transport=transport)
+    assert transport.calls == []
+
+
+def test_latest_reads_with_the_public_key():
+    transport = FakeTransport([])
+    latest(env=ENV, transport=transport)
+    assert transport.calls[0][2]["apikey"] == "anon-secret"
 
 
 def test_publish_does_not_mutate_or_share_arguments():
@@ -40,7 +55,8 @@ def test_publish_does_not_mutate_or_share_arguments():
     sent = transport.calls[0][3]["spec"]
     sent["nested"]["b"].append(2)
     assert spec == {"nested": {"b": [1]}}
-    assert ENV == {"SUPABASE_URL": "https://example.supabase.co/", "SUPABASE_ANON_KEY": "anon-secret"}
+    assert ENV == {"SUPABASE_URL": "https://example.supabase.co/", "SUPABASE_ANON_KEY": "anon-secret",
+                   "SUPABASE_SECRET_KEY": "server-secret"}
 
 
 def test_latest_builds_feed_query():

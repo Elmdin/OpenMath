@@ -6,6 +6,11 @@ create table papers (
   spec jsonb
 );
 alter table papers enable row level security;
-grant select, insert on public.papers to anon;
+-- The public (anon / publishable) key can only read. Writes go through the server with the
+-- secret key (SUPABASE_SECRET_KEY), which bypasses row level security.
+grant select on public.papers to anon;
 create policy "anon read" on public.papers for select to anon using (true);
-create policy "anon insert" on public.papers for insert to anon with check (true);
+
+-- Existing projects created from the earlier version of this file: close anonymous inserts.
+drop policy if exists "anon insert" on public.papers;
+revoke insert on public.papers from anon;

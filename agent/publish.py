@@ -32,12 +32,16 @@ def _urllib_transport(method: str, url: str, headers: dict, body: Any) -> Any:
         raise RuntimeError(f"Supabase {method} failed: {_redact(str(error), headers)}") from error
 
 
-def _config(env: Mapping[str, str] | None) -> tuple[str, dict]:
-    """Return (table URL, headers) from env; raise if either credential is missing."""
+def _config(env: Mapping[str, str] | None, key_name: str = "SUPABASE_ANON_KEY") -> tuple[str, dict]:
+    """Return (table URL, headers) from env; raise if either credential is missing.
+
+    Reads use the public SUPABASE_ANON_KEY. Writes use SUPABASE_SECRET_KEY, a server-only key:
+    the table grants the public key read access only, so nobody can insert rows with it.
+    """
     source = load_env() if env is None else env
     base = str(source.get("SUPABASE_URL") or "").strip().rstrip("/")
-    key = str(source.get("SUPABASE_ANON_KEY") or "").strip()
-    missing = [name for name, value in (("SUPABASE_URL", base), ("SUPABASE_ANON_KEY", key)) if not value]
+    key = str(source.get(key_name) or "").strip()
+    missing = [name for name, value in (("SUPABASE_URL", base), (key_name, key)) if not value]
     if missing:
         raise RuntimeError(f"Missing Supabase setting(s): {', '.join(missing)}")
     if not base.startswith(("https://", "http://")):
@@ -58,7 +62,7 @@ def publish(title: str, spec: dict, env: Mapping[str, str] | None = None,
         body = {"title": title.strip(), "spec": json.loads(json.dumps(spec))}
     except (TypeError, ValueError) as error:
         raise ValueError(f"spec is not JSON-serialisable: {error}") from error
-    url, headers = _config(env)
+    url, headers = _config(env, "SUPABASE_SECRET_KEY")
     rows = (transport or _urllib_transport)("POST", url, headers, body)
     if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
         raise RuntimeError("Supabase insert returned no row")
