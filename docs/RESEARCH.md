@@ -166,5 +166,5 @@ It is not a platform, a summarizer, or a prover.
 - Final run on Agent37 (default managed model): 4 of 4 defects, 3 of 3 controls, 27 seconds,
   several flags discarded by the quote check.
 - Caveat: seven cases, one paper, prompt and labels revised while looking at them. In-sample.
-- Unexplained: the Supabase `papers` table held two rows we did not write ("TruckSplit
-  (working name)", "decision"), inserted minutes before ours. The anon key allows inserts.
+- The Supabase `papers` table also holds rows from the sibling `start` project ("TruckSplit
+  (working name)", "decision"), which shares the table. The feed filters to rows with a review card.
